@@ -1,1 +1,86 @@
 @import "tailwindcss";
+
+/* ------------------------- Table Global Styles ------------------------- */
+table {
+  width: 100%;
+  border-collapse: collapse; /* حذف فاصله بین borderها */
+  margin-bottom: 2rem;
+  font-family: "Inter", sans-serif;
+  font-size: 0.95rem;
+  color: #333;
+  background-color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+thead {
+  background-color: #f3f4f6; /* Tailwind gray-100 */
+}
+
+thead th {
+  font-weight: 600;
+  text-align: center;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #e5e7eb; /* Tailwind gray-200 */
+}
+
+tbody td {
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: center;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background-color: #f9fafb; /* Tailwind gray-50 */
+}
+
+th,
+td {
+  transition: background-color 0.2s ease;
+}
+
+@media (max-width: 1024px) {
+  table,
+  thead,
+  tbody,
+  th,
+  td,
+  tr {
+    display: block;
+  }
+
+  thead tr {
+    display: none; /* hide header on small screens */
+  }
+
+  tbody tr {
+    margin-bottom: 1rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 0.5rem;
+  }
+
+  tbody td {
+    text-align: right;
+    padding: 0.5rem;
+    border: none;
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+  }
+
+  tbody td::before {
+    content: attr(
+      data-label
+    ); /* باید در JSX اضافه کنیم data-label برای هر td */
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    color: #6b7280; /* Tailwind gray-500 */
+  }
+}
